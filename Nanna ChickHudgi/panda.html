@@ -1,0 +1,119 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai Hidida Samaya 🤝</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        padding: 15px;
+        overflow: hidden; /* important for floating emojis */
+        position: relative;
+      }
+
+      .card {
+        background: white;
+        width: 95%;
+        max-width: 430px;
+        padding: 22px;
+        border-radius: 22px;
+        text-align: center;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        z-index: 10; /* keep card above floating emojis */
+      }
+
+      .panda {
+        width: 250px;
+        margin-bottom: 12px;
+        border-radius: 6%;
+      }
+
+      p {
+        font-size: 16px;
+        font-weight: 650;
+        color: #444;
+        line-height: 1.6;
+      }
+
+      button {
+        margin-top: 15px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 15px;
+        background: #ff1493;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* FLOATING EMOJIS */
+      .float {
+        position: absolute;
+        bottom: -50px;
+        animation: float 7s linear infinite;
+        font-size: 24px;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        to {
+          transform: translateY(-120vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <img class="panda" src="photos/photo2.jpeg" />
+
+      <p>Naavu seridmele modala sala premigala dina bandirodu haagagi</p>
+
+      <button onclick="goFinal()">Payana...🤝</button>
+    </div>
+
+    <script>
+      // ==========================
+      // FLOATING EMOJIS
+      // ==========================
+      const icons = ["🌸", "❤️", "🤝", "🤗", "💐", "🎈"]; // emojis to float
+
+      setInterval(() => {
+        const s = document.createElement("span");
+        s.className = "float";
+        s.innerText = icons[Math.floor(Math.random() * icons.length)];
+        s.style.left = Math.random() * 100 + "vw"; // random horizontal position
+        s.style.fontSize = 20 + Math.random() * 25 + "px"; // random size
+        s.style.animationDuration = 5 + Math.random() * 3 + "s"; // random speed
+        document.body.appendChild(s);
+
+        setTimeout(() => s.remove(), 8000); // remove after animation
+      }, 300);
+
+      // ==========================
+      // BUTTON NAVIGATION
+      // ==========================
+      function goFinal() {
+        document.body.style.transition = "0.6s";
+        document.body.style.opacity = "0";
+        setTimeout(() => (location.href = "final.html"), 800);
+      }
+    </script>
+  </body>
+</html>

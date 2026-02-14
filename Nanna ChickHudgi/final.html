@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine 💖</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        text-align: center;
+        padding: 20px;
+        overflow: hidden;
+        position: relative; /* needed for floating emojis */
+      }
+
+      h1 {
+        color: white;
+        font-size: 28px;
+        margin-top: 10px;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        color: white;
+        font-size: 22px;
+        margin-top: 10px;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .gallery {
+        margin-top: 20px;
+        position: relative;
+        width: 100%;
+        height: 70vh;
+      }
+
+      .photo {
+        position: absolute;
+        border-radius: 18px;
+        object-fit: cover;
+        opacity: 0;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .centerPhoto {
+        width: 300px;
+        height: 300px;
+      }
+
+      .topPhoto {
+        width: 380px;
+        height: 460px;
+      }
+
+      .circlePhoto {
+        width: 280px;
+        height: 280px;
+      }
+
+      .bigPhoto {
+        width: 400px !important;
+        height: 380px !important;
+        border-radius: 22px;
+        z-index: 99;
+      }
+
+      .bigText {
+        position: absolute;
+        bottom: -10px;
+        width: 100%;
+        text-align: center;
+        color: rgb(226, 2, 39);
+        font-size: 30px;
+        font-weight: bold;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+      }
+
+      /* FLOATING EMOJIS */
+      .float {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        opacity: 0.9;
+        pointer-events: none;
+        animation-name: float;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+
+      @keyframes float {
+        to {
+          transform: translateY(-120vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Happy Valentine's Day Vaishuu 🌹</h1>
+    <h2>I Love You ChikHudgi ❤️</h2>
+
+    <!-- Container for gallery with higher z-index -->
+    <div style="position: relative; z-index: 10">
+      <div class="gallery" id="gallery"></div>
+      <div class="bigText" id="bigText">Prakyaa ❤️ Vaishnavi</div>
+    </div>
+
+    <script>
+      const photos = [
+        "photos/photo1.jpeg",
+        "photos/photo.2..jpeg",
+        "photos/photo3.jpeg",
+        "photos/photo4.jpeg",
+        "photos/photo5.jpeg",
+        "photos/photo6.jpeg",
+        "photos/photo7.jpeg",
+        "photos/photo8.jpeg",
+        "photos/photo9.jpeg",
+        "photos/photo10.jpeg",
+      ];
+
+      const gallery = document.getElementById("gallery");
+
+      function createImg(src) {
+        const img = document.createElement("img");
+        img.src = src;
+        img.className = "photo";
+        gallery.appendChild(img);
+        return img;
+      }
+
+      const imgEls = photos.map((p) => createImg(p));
+
+      function hidePhotos(from, to) {
+        for (let i = from; i <= to; i++) {
+          imgEls[i].style.opacity = "0";
+          imgEls[i].style.transition = "0.8s";
+        }
+      }
+
+      function showCenter(i) {
+        let img = imgEls[i];
+        img.classList.add("centerPhoto");
+        img.style.left = "50%";
+        img.style.top = "50%";
+        img.style.transform = "translate(-50%,-50%) scale(0.2)";
+        img.style.opacity = "1";
+        img.style.transition = "1s";
+        setTimeout(() => {
+          img.style.transform = "translate(-50%,-50%) scale(1)";
+        }, 200);
+      }
+
+      function slideFromLeft(i) {
+        let img = imgEls[i];
+        img.classList.add("topPhoto");
+        img.style.left = "-500px";
+        img.style.top = "50%";
+        img.style.transform = "translateY(-50%)";
+        img.style.opacity = "1";
+        img.style.transition = "1.2s";
+        setTimeout(() => {
+          img.style.left = "50%";
+          img.style.transform = "translate(-50%, -50%)";
+        }, 200);
+      }
+
+      function showCircular(i, angle) {
+        let img = imgEls[i];
+        img.classList.add("circlePhoto");
+        img.style.left = "50%";
+        img.style.top = "50%";
+        img.style.transform = "translate(-50%,-50%)";
+        img.style.opacity = "1";
+        img.style.transition = "1s";
+        let radius = 140;
+        let x = radius * Math.cos(angle);
+        let y = radius * Math.sin(angle);
+        setTimeout(() => {
+          img.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+        }, 200);
+      }
+
+      function showBig() {
+        let img = imgEls[9];
+        img.classList.add("bigPhoto");
+        img.style.left = "50%";
+        img.style.top = "50%";
+        img.style.opacity = "1";
+        img.style.transform = "translate(-50%,-50%) scale(0.2)";
+        img.style.transition = "1.2s";
+        setTimeout(() => {
+          img.style.transform = "translate(-50%,-50%) scale(1)";
+        }, 200);
+        setTimeout(() => {
+          document.getElementById("bigText").style.opacity = "1";
+          document.getElementById("bigText").style.transition = "1s";
+        }, 1500);
+      }
+
+      /* Run gallery animation */
+      setTimeout(() => showCenter(0), 500);
+      setTimeout(() => hidePhotos(0, 0), 2500);
+      setTimeout(() => showCenter(1), 3000);
+      setTimeout(() => hidePhotos(1, 1), 5000);
+      setTimeout(() => showCenter(2), 5500);
+      setTimeout(() => hidePhotos(2, 2), 7500);
+      setTimeout(() => slideFromLeft(3), 8000);
+      setTimeout(() => hidePhotos(3, 3), 10000);
+      setTimeout(() => slideFromLeft(4), 10500);
+      setTimeout(() => hidePhotos(4, 4), 12500);
+      setTimeout(() => slideFromLeft(5), 13000);
+      setTimeout(() => hidePhotos(5, 5), 15000);
+      setTimeout(() => showCircular(6, 0), 15500);
+      setTimeout(() => hidePhotos(6, 6), 17500);
+      setTimeout(() => showCircular(7, 2), 18000);
+      setTimeout(() => hidePhotos(7, 7), 20000);
+      setTimeout(() => showCircular(8, 4), 20500);
+      setTimeout(() => hidePhotos(8, 8), 22500);
+      setTimeout(() => showBig(), 23000);
+
+      /* =======================
+       FLOATING EMOJIS IN BACKGROUND
+    ======================== */
+      const emojis = ["🌸", "❤️", "🤝", "🤗", "🎈", "💏", "🙂"];
+
+      setInterval(() => {
+        const e = document.createElement("span");
+        e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        e.className = "float";
+        e.style.left = Math.random() * 100 + "vw";
+        e.style.fontSize = 20 + Math.random() * 25 + "px";
+        e.style.zIndex = 1; // send to background
+        e.style.animationDuration = 5 + Math.random() * 3 + "s";
+        document.body.appendChild(e);
+        setTimeout(() => e.remove(), 8000);
+      }, 800);
+    </script>
+  </body>
+</html>

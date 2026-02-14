@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine Proposal 💖</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* Floating items */
+      .float {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        animation: floatUp 8s linear infinite;
+        opacity: 0.9;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) scale(1.3);
+          opacity: 0;
+        }
+      }
+
+      /* Card */
+      .card {
+        width: 90%;
+        max-width: 380px;
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        z-index: 10;
+        animation: popIn 0.8s ease;
+      }
+
+      @keyframes popIn {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .teddy {
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto 15px;
+        display: block;
+      }
+
+      h2 {
+        font-size: 22px;
+        color: #e60073;
+        margin-bottom: 8px;
+      }
+
+      p {
+        font-size: 16px;
+        color: #444;
+        margin-bottom: 12px;
+        font-weight: 500;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 10px;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 120px;
+      }
+
+      .yes {
+        background: #ff1493;
+        color: white;
+      }
+
+      .yes:hover {
+        background: #e60073;
+        transform: scale(1.05);
+      }
+
+      .no {
+        background: #ddd;
+        color: #333;
+      }
+
+      .no:hover {
+        background: #bbb;
+        transform: scale(1.05);
+      }
+
+      /* No message box */
+      .noMessage {
+        display: none;
+        margin-top: 15px;
+        padding: 12px;
+        background: #ffe6f2;
+        border-radius: 12px;
+        font-size: 14px;
+        color: #99004d;
+        font-weight: 600;
+        animation: fadeIn 0.6s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Center Card -->
+    <div class="card">
+      <!-- Teddy Image -->
+      <img
+        class="teddy"
+        src="https://i.ibb.co/8cYp1r0/teddy-love.png"
+        alt="Teddy Bears"
+      />
+
+      <h2>Oye ChickHudgi... Will you be my Valentine? ❤️</h2>
+      <p>Nim mansinda aayke maadi</p>
+
+      <div class="buttons">
+        <button class="yes" onclick="goYes()">YES</button>
+        <button class="no" onclick="showNoMessage()">NO</button>
+      </div>
+
+      <div class="noMessage" id="noMessage">
+        If your first option is NO...<br /><br />
+        Call me and say:<br />
+        <b>"Prakyaa konesala I Love You"</b> ❤️<br /><br />
+        <b>Prakyaa... Enna yavathu nanna Contact maadbeda... Good Bye.. :(</b
+        ><br /><br />
+        Promise if you don't do this 😢
+      </div>
+    </div>
+
+    <script>
+      // Floating hearts/flowers/balloons
+      const emojis = ["❤️", "💖", "🌸", "🌹", "🎈", "💕", "💐", "💘"];
+
+      function createFloat() {
+        const span = document.createElement("span");
+        span.classList.add("float");
+        span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+        span.style.left = Math.random() * 100 + "vw";
+        span.style.fontSize = 20 + Math.random() * 25 + "px";
+        span.style.animationDuration = 5 + Math.random() * 5 + "s";
+
+        document.body.appendChild(span);
+
+        setTimeout(() => {
+          span.remove();
+        }, 9000);
+      }
+
+      setInterval(createFloat, 300);
+
+      // Yes button smooth open
+      function goYes() {
+        document.body.style.opacity = "0";
+        document.body.style.transition = "0.6s";
+        setTimeout(() => {
+          window.location.href = "yes.html";
+        }, 600);
+      }
+
+      // No button message
+      function showNoMessage() {
+        document.getElementById("noMessage").style.display = "block";
+      }
+    </script>
+  </body>
+</html>
